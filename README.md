@@ -3,7 +3,8 @@
 Additional functions for application paths, based on [dirs-next](https://crates.io/crates/dirs-next).
 
 ![MIT License](https://img.shields.io/badge/license-mit-118811.svg)
-![Minimum Rust Version](https://img.shields.io/badge/Min%20Rust-1.40-green.svg)
+![maintenance-status](https://img.shields.io/badge/maintenance-actively--developed-brightgreen.svg)
+
 [![crates.io](https://img.shields.io/crates/v/xdirs.svg)](https://crates.io/crates/xdirs)
 [![docs.rs](https://docs.rs/xdirs/badge.svg)](https://docs.rs/xdirs)
 ![Build](https://github.com/johnstonskj/rust-xdirs/workflows/Rust/badge.svg)
@@ -32,10 +33,10 @@ maintains a closer interface to dirs-next.
 | `preference_dir`   | No   | `preference_dir_for`      |
 | `template_dir`     | Yes  | `template_dir_for`        |
 
-The column *dirs* denotes whether the generic form is present in the 
+The column *dirs* denotes whether the generic form is present in the
 [dirs](https://crates.io/crates/dirs) or [dirs-next](https://crates.io/crates/dirs-next) crate.
 
-# Example
+## Example
 
 ```rust
 use xdirs::{application_dir, config_dir_for, log_dir_for};
@@ -47,7 +48,7 @@ let where_do_i_read_my_config = config_dir_for(APP_NAME);
 let where_do_i_write_log_files = log_dir_for(APP_NAME);
 ```
 
-# Additional Functions
+## Additional Functions
 
 The following may be used to determine the location for installed applications.
 
@@ -70,17 +71,16 @@ the mechanisms defined by
 * the [Known Folder](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776911(v=vs.85).aspx) system on Windows, and
 * the [Standard Directories](https://developer.apple.com/library/content/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html#//apple_ref/doc/uid/TP40010672-CH2-SW6) on macOS.
 
-
 -----
 
 ## Changes
 
-**Version 0.1.1**
+### Version 0.1.1
 
 * Added: example and text to README.
 * Fixed: documentation links and table of functions.
 
-**Version 0.1.0**
+### Version 0.1.0
 
 * Initial version: all primary functions tested on Linux (Ubuntu), macOS, and Windows.
 * Documentation: included function doc with the same form as dirs_next.
@@ -89,6 +89,9 @@ the mechanisms defined by
 
 * Support WASM target, dist-next does.
 * Look into flatpack, app-image, or snap app container support.
-* re-export from dirs_next:
-  * audio_dir, desktop_dir, document_dir, download_dir, executable_dir?,
-    font_dir, home_dir, picture_dir, public_dir, runtime_dir, video_dir,
+
+## License
+
+This repository and its contents are licensed under the MIT license. See the
+file `LICENSE` in the root. Any contributions are automatically made under this
+license.
