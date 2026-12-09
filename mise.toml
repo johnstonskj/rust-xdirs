@@ -80,7 +80,6 @@ description = "Run all tests, with coverage, using cargo tarpaulin"
 tags = ["test"]
 depends = ["build"]
 tools."cargo:cargo-tarpaulin" = "latest"
-alias = "coverage"
 run = "cargo tarpaulin --all-targets --command test"
 
 [tasks."flamegraph"]
