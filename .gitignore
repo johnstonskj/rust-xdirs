@@ -12,3 +12,8 @@
 /docs
 Cargo.lock
 **/*.rs.bk
+
+## ------------------------------------------------------------------------------------------------
+# Files created by coverage tools (tarpaulin)
+tarpaulin-report.html
+cobertura.xml
