@@ -153,24 +153,24 @@ fn parse_dirs_file(
             {
                 let path = path.trim();
                 let path = if path.starts_with('"') && path.ends_with('"') {
-                    let mut unescaped: Vec<u8> = Vec::with_capacity(path.len());
-                    let mut i = path.as_bytes().iter().cloned();
+                    let mut unescaped = String::with_capacity(path.len());
+                    let mut chars = path.chars();
 
-                    while let Some(b) = i.next() {
-                        if b == b'\\' {
-                            if let Some(b) = i.next() {
-                                if [b'$', b'\\', b'"', b'\'', b'\n'].contains(&b) {
-                                    unescaped.push(b);
-                                }
+                    while let Some(c) = chars.next() {
+                        if c == '\\' {
+                            if let Some(c) = chars.next()
+                                && ['$', '\\', '"', '\'', '\n'].contains(&c)
+                            {
+                                unescaped.push(c);
                             }
                         } else {
-                            unescaped.push(b);
+                            unescaped.push(c);
                         }
                     }
 
-                    path
+                    unescaped
                 } else {
-                    path
+                    path.to_string()
                 };
                 let path = if path == "$HOME" || path == "$HOME/" {
                     // According to https://www.freedesktop.org/wiki/Software/xdg-user-dirs/

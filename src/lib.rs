@@ -537,10 +537,7 @@ fn xdg_default(value: &str) -> PathBuf {
             value
                 .replace(
                     "$HOME",
-                    &home_dir()
-                        .unwrap_or(PathBuf::default())
-                        .display()
-                        .to_string(),
+                    &home_dir().unwrap_or_default().display().to_string(),
                 )
                 .replace("$UID", &geteuid().to_string()),
         )
