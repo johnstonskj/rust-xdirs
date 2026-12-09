@@ -1,0 +1,12 @@
+# Default features, in release mode
+[default_release]
+release = true
+
+# All features, in debug mode
+[all_features]
+release = true
+all-features = true
+
+# Common flag settings.
+[report]
+out = ["Html", "Xml"]
