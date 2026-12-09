@@ -9,7 +9,6 @@ I'm really glad you're reading this, because we need volunteer developers to hel
 
 ## Submitting changes
 
-
 We love pull requests from everyone. By participating in this project, you agree to abide by our [code of conduct](./CODE_OF_CONDUCT.md), and [License](./LICENSE).
 
 Fork, then clone the repo:
@@ -40,7 +39,7 @@ If you have made any changes to `Cargo.toml`, also check:
     cargo outdated
     cargo audit
 
-Push to your fork and [submit a pull request](../../compare/) using our [template](./pull_request_template.md).
+Push to your fork and [submit a pull request](../../compare/) using our [template](./.github/pull_request_template.md).
 
 At this point you're waiting on us. We like to at least comment on pull requests
 within three business days (and, typically, one business day). We may suggest
@@ -48,16 +47,16 @@ some changes or improvements or alternatives.
 
 Some things that will increase the chance that your pull request is accepted:
 
-* Write unit tests. 
+* Write unit tests.
 * Write API documentation.
 * Write a [good commit message](https://cbea.ms/git-commit/https://cbea.ms/git-commit/).
 
 ## Coding conventions
 
-The primary tool for coding conventions is rustfmt, and specifically `cargo fmt` is a part of the build process and will cause Actions to fail. 
+The primary tool for coding conventions is rustfmt, and specifically `cargo fmt` is a part of the build process and will cause Actions to fail.
 
 DO NOT create or update any existing `rustfmt.toml` file to change the default formatting rules.
 
-DO NOT alter any `warn` or `deny` library attributes. 
+DO NOT alter any `warn` or `deny` library attributes.
 
 DO NOT add any `feature` attributes that would prohibit building on the stable channel. In some cases new crate-level features can be used to introduce an unstable feature dependency but these MUST be clearly documented and optional.
