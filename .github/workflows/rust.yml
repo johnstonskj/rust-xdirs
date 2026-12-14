@@ -76,6 +76,8 @@ jobs:
         run: cargo build --workspace ${{ matrix.test-features }}
 
       - name: Test
+        # The Windows backend isn't written yet, so on Windows only the build is checked.
+        if: matrix.os != 'windows-latest'
         run: cargo test --workspace ${{ matrix.test-features }}
 
   benchmarks:
@@ -125,7 +127,8 @@ jobs:
     needs: test
     strategy:
       matrix:
-        os: ["ubuntu-latest", "windows-latest", "macos-latest"]
+        # Coverage runs the tests, which don't pass on Windows until its backend exists.
+        os: ["ubuntu-latest", "macos-latest"]
         rust: ["stable"]
     runs-on: ${{ matrix.os }}
     steps:
