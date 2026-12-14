@@ -63,3 +63,22 @@ pub(crate) fn public_share_dir() -> Option<PathBuf> {
 pub(crate) fn templates_dir() -> Option<PathBuf> {
     None
 }
+
+// ---------------------------------------------------------------------------
+// Public Functions >> Apps
+// ---------------------------------------------------------------------------
+
+#[inline(always)]
+pub(crate) fn application_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn application_shared_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn user_application_dir() -> Option<PathBuf> {
+    None
+}
