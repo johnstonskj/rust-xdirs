@@ -13,11 +13,9 @@ all-features = true
 rustdoc-args = ["--generate-link-to-definition"]
 targets = []
 
-[dependencies]
+[target.'cfg(unix)'.dependencies]
 nix = { version = "0.32", features = ["user"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
 
-[target.'cfg(windows)'.dependencies]
-winapi = { version = "0.3", features = ["knownfolders"] }

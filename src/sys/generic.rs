@@ -114,6 +114,28 @@ pub(crate) fn fonts_dir() -> Option<PathBuf> {
     Some(xdg_default("$HOME/Fonts"))
 }
 
+// ---------------------------------------------------------------------------
+// Public Functions >> Apps
+// ---------------------------------------------------------------------------
+
+#[cfg(not(any(target_os = "macos", target_os = "ios")))]
+#[inline(always)]
+pub(crate) fn application_dir() -> Option<PathBuf> {
+    None
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "ios")))]
+#[inline(always)]
+pub(crate) fn application_shared_dir() -> Option<PathBuf> {
+    None
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "ios")))]
+#[inline(always)]
+pub(crate) fn user_application_dir() -> Option<PathBuf> {
+    None
+}
+
 // ------------------------------------------------------------------------------------------------
 // Unit Tests
 // ------------------------------------------------------------------------------------------------

@@ -65,9 +65,12 @@
 //! ```
 //!
 
+#[cfg(unix)]
 use nix::unistd::geteuid;
+#[cfg(not(any(windows, target_family = "wasm")))]
+use std::env::home_dir;
 use std::{
-    env::{VarError, home_dir, var},
+    env::{VarError, var},
     path::PathBuf,
 };
 
@@ -531,16 +534,16 @@ fn xdg_env(var_name: &str) -> Option<PathBuf> {
     }
 }
 
+#[cfg(not(any(windows, target_family = "wasm")))]
 fn xdg_default(value: &str) -> PathBuf {
     if value.contains('$') {
-        PathBuf::from(
-            value
-                .replace(
-                    "$HOME",
-                    &home_dir().unwrap_or_default().display().to_string(),
-                )
-                .replace("$UID", &geteuid().to_string()),
-        )
+        let value = value.replace(
+            "$HOME",
+            &home_dir().unwrap_or_default().display().to_string(),
+        );
+        #[cfg(unix)]
+        let value = value.replace("$UID", &geteuid().to_string());
+        PathBuf::from(value)
     } else {
         PathBuf::from(value)
     }
