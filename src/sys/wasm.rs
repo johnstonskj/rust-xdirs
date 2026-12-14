@@ -65,6 +65,25 @@ pub(crate) fn templates_dir() -> Option<PathBuf> {
 }
 
 // ---------------------------------------------------------------------------
+// Public Functions >> Platform Extensions
+// ---------------------------------------------------------------------------
+
+#[inline(always)]
+pub(crate) fn videos_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn favorites_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn fonts_dir() -> Option<PathBuf> {
+    None
+}
+
+// ---------------------------------------------------------------------------
 // Public Functions >> Apps
 // ---------------------------------------------------------------------------
 

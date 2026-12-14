@@ -65,6 +65,25 @@ pub(crate) fn templates_dir() -> Option<PathBuf> {
 }
 
 // ---------------------------------------------------------------------------
+// Public Functions >> Platform Extensions
+// ---------------------------------------------------------------------------
+
+#[inline(always)]
+pub(crate) fn videos_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn favorites_dir() -> Option<PathBuf> {
+    None
+}
+
+#[inline(always)]
+pub(crate) fn fonts_dir() -> Option<PathBuf> {
+    None
+}
+
+// ---------------------------------------------------------------------------
 // Public Functions >> Apps
 // ---------------------------------------------------------------------------
 
@@ -89,10 +108,7 @@ pub(crate) fn user_application_dir() -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
-    use dirs_next::home_dir;
-    use std::path::PathBuf;
-
-    const SYSTEM_DRIVE: &str = env!("SystemDrive");
+    use std::{env::home_dir, path::PathBuf};
 
     fn test_user_dir(dir: PathBuf, suffix: &str) {
         assert_eq!(
@@ -108,7 +124,7 @@ mod tests {
     fn test_dir(dir: PathBuf, path: &str) {
         assert_eq!(
             dir.to_string_lossy().to_string(),
-            format!("{}\\{}", SYSTEM_DRIVE, path.to_string())
+            format!("{}\\{}", std::env::var("SystemDrive").unwrap(), path)
         )
     }
 

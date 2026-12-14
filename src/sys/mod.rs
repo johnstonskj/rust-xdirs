@@ -1,3 +1,4 @@
+#[cfg(not(any(target_arch = "wasm32", windows)))]
 mod generic;
 
 #[cfg(not(any(
